@@ -1,0 +1,95 @@
+<Window x:Class="DesktopWidgets.TimePickerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Width="380" SizeToContent="Height" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI Variable, Segoe UI, Yu Gothic UI">
+    <Window.Resources>
+        <Style x:Key="StepButton" TargetType="RepeatButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#22FFFFFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="12,3"/>
+            <Setter Property="Delay" Value="400"/>
+            <Setter Property="Interval" Value="80"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RepeatButton">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#33FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#FF1E1E2E" BorderBrush="#33FFFFFF" BorderThickness="1"
+            CornerRadius="14" Padding="18">
+        <StackPanel>
+            <Border Background="Transparent" Margin="0,0,0,12"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <TextBlock x:Name="TitleText" Text="時刻" FontSize="15" FontWeight="SemiBold"
+                           Foreground="White"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <StackPanel x:Name="HourColumn" Margin="4,0" MouseWheel="Hour_MouseWheel">
+                    <RepeatButton Content="▲" Style="{StaticResource StepButton}" Click="HourUp_Click"/>
+                    <TextBlock x:Name="HourText" Text="00" FontSize="34" FontWeight="Light"
+                               FontFamily="Consolas, Cascadia Mono" MinWidth="62"
+                               HorizontalAlignment="Center" TextAlignment="Center" Margin="0,2"/>
+                    <RepeatButton Content="▼" Style="{StaticResource StepButton}" Click="HourDown_Click"/>
+                    <TextBlock Text="時" FontSize="11" Foreground="#FFB8B8C8"
+                               HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <TextBlock x:Name="HourColon" Text=":" FontSize="30" Foreground="#FFB8B8C8"
+                           VerticalAlignment="Center" Margin="0,0,0,16"/>
+
+                <StackPanel x:Name="MinuteColumn" Margin="4,0" MouseWheel="Minute_MouseWheel">
+                    <RepeatButton Content="▲" Style="{StaticResource StepButton}" Click="MinuteUp_Click"/>
+                    <TextBlock x:Name="MinuteText" Text="00" FontSize="34" FontWeight="Light"
+                               FontFamily="Consolas, Cascadia Mono" MinWidth="62"
+                               HorizontalAlignment="Center" TextAlignment="Center" Margin="0,2"/>
+                    <RepeatButton Content="▼" Style="{StaticResource StepButton}" Click="MinuteDown_Click"/>
+                    <TextBlock Text="分" FontSize="11" Foreground="#FFB8B8C8"
+                               HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <TextBlock x:Name="SecondColon" Text=":" FontSize="30" Foreground="#FFB8B8C8"
+                           VerticalAlignment="Center" Margin="0,0,0,16"/>
+
+                <StackPanel x:Name="SecondColumn" Margin="4,0" MouseWheel="Second_MouseWheel">
+                    <RepeatButton Content="▲" Style="{StaticResource StepButton}" Click="SecondUp_Click"/>
+                    <TextBlock x:Name="SecondText" Text="00" FontSize="34" FontWeight="Light"
+                               FontFamily="Consolas, Cascadia Mono" MinWidth="62"
+                               HorizontalAlignment="Center" TextAlignment="Center" Margin="0,2"/>
+                    <RepeatButton Content="▼" Style="{StaticResource StepButton}" Click="SecondDown_Click"/>
+                    <TextBlock Text="秒" FontSize="11" Foreground="#FFB8B8C8"
+                               HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Text="＋／− ボタン、またはマウスホイールで調整できます"
+                       FontSize="11" Foreground="#FFB8B8C8" HorizontalAlignment="Center"
+                       Margin="0,12,0,0"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                <Button Content="キャンセル" Style="{StaticResource FlatButton}" Padding="14,7"
+                        Background="#22FFFFFF" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button x:Name="OkButton" Content="OK" Style="{StaticResource FlatButton}" Padding="20,7"
+                        Background="#554C8DFF" Click="Ok_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

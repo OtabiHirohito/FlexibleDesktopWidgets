@@ -1,0 +1,22 @@
+<UserControl x:Class="DesktopWidgets.SpeakerWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid MinHeight="150">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <TextBlock Text="🔈 スピーカー" FontSize="14" Foreground="#FFD0D0DC"/>
+            <TextBlock Text="クリックで切替" FontSize="11" Foreground="#FFB8B8C8"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" Margin="0,6,0,0" MaxHeight="200"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="DeviceList"/>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

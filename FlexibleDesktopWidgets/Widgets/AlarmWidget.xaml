@@ -1,0 +1,23 @@
+<UserControl x:Class="DesktopWidgets.AlarmWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="⏰ アラーム" FontSize="14" Foreground="#FFD0D0DC"/>
+        <TextBlock x:Name="AlarmText" Text="--:--" FontSize="44" FontWeight="Normal"
+                   FontFamily="Consolas, Cascadia Mono" Typography.NumeralAlignment="Tabular"
+                   HorizontalAlignment="Center" TextAlignment="Center" MinWidth="150" Margin="0,2,0,2"/>
+        <Grid>
+            <TextBlock x:Name="StateText" FontSize="13" Foreground="#FFB8B8C8" VerticalAlignment="Center"/>
+            <TextBlock x:Name="NowText" FontSize="13" Foreground="#FFB8B8C8"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+        <UniformGrid Columns="2" Margin="0,8,0,0">
+            <Button x:Name="ToggleButton" Content="ONにする" Style="{StaticResource FlatButton}"
+                    Background="#22FFFFFF" Padding="8,6" Margin="0,0,4,0" FontSize="13"
+                    Click="Toggle_Click"/>
+            <Button Content="時刻を設定" Style="{StaticResource FlatButton}"
+                    Background="#22FFFFFF" Padding="8,6" Margin="4,0,0,0" FontSize="13"
+                    Click="Set_Click"/>
+        </UniformGrid>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,9 @@
+<UserControl x:Class="DesktopWidgets.ImageWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border x:Name="ImageFrame" CornerRadius="10">
+        <TextBlock x:Name="Hint" FontSize="12" Foreground="#FFB8B8C8" TextAlignment="Center"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Text="🖼️&#10;右クリックで画像・フォルダーを選択&#10;またはドラッグ＆ドロップ"/>
+    </Border>
+</UserControl>

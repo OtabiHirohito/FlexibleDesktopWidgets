@@ -1,0 +1,38 @@
+<UserControl x:Class="DesktopWidgets.BrightnessWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="BrightButton" TargetType="Button" BasedOn="{StaticResource FlatButton}">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Background" Value="#22FFFFFF"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid MinHeight="78">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="☀ 明るさ" FontSize="14" Foreground="#FFD0D0DC"/>
+
+        <!-- 数値表示の右隣から残りの横幅いっぱいに－／＋ボタンを広げる -->
+        <Grid Grid.Row="1" Margin="0,8,0,0" VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="BrightnessText" Text="--%" FontSize="22" FontWeight="SemiBold"
+                       VerticalAlignment="Center"/>
+
+            <UniformGrid Grid.Column="1" Columns="2" Margin="8,0,0,0" VerticalAlignment="Center">
+                <Button Content="－" Style="{StaticResource BrightButton}"
+                        Margin="0,0,4,0" Click="BrightnessDown_Click" ToolTip="明るさを下げる"/>
+                <Button Content="＋" Style="{StaticResource BrightButton}"
+                        Margin="4,0,0,0" Click="BrightnessUp_Click" ToolTip="明るさを上げる"/>
+            </UniformGrid>
+        </Grid>
+    </Grid>
+</UserControl>

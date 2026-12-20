@@ -1,0 +1,27 @@
+<UserControl x:Class="DesktopWidgets.NetworkWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="🌐 ネットワーク" FontSize="14" Foreground="#FFD0D0DC"/>
+        <Grid Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="↓ ダウンロード" FontSize="11" Foreground="#FF6FA8FF"/>
+                <TextBlock x:Name="DownText" FontSize="18" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="↑ アップロード" FontSize="11" Foreground="#FFFFB347"/>
+                <TextBlock x:Name="UpText" FontSize="18" FontWeight="SemiBold"/>
+            </StackPanel>
+        </Grid>
+        <Canvas x:Name="Graph" Height="44" Margin="0,10,0,0" ClipToBounds="True"
+                HorizontalAlignment="Stretch" SizeChanged="Graph_SizeChanged">
+            <Polyline x:Name="DownLine" Stroke="#FF4C8DFF" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+            <Polyline x:Name="UpLine" Stroke="#FFFFB347" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+        </Canvas>
+        <TextBlock x:Name="TotalText" FontSize="11" Foreground="#FFB8B8C8" Margin="0,6,0,0"/>
+    </StackPanel>
+</UserControl>

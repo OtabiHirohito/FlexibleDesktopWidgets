@@ -1,0 +1,52 @@
+<UserControl x:Class="DesktopWidgets.MemoWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid MinHeight="226" Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="📝 メモ" FontSize="14" Foreground="#FFD0D0DC" Margin="0,0,0,4"/>
+
+        <Grid Grid.Row="1">
+            <TextBlock x:Name="Hint"
+                       Text="ここにメモを入力&#10;（Ctrl+V で貼り付け・ドラッグ＆ドロップも可）"
+                       FontSize="12" Foreground="#FFB8B8C8" TextAlignment="Center"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       IsHitTestVisible="False"/>
+
+            <TextBox x:Name="Editor"
+                     Background="Transparent" BorderThickness="0"
+                     Foreground="#FFF0F0F5" CaretBrush="#FF4C8DFF"
+                     SelectionBrush="#FF4C8DFF" SelectionOpacity="0.45"
+                     FontSize="13" FontFamily="Segoe UI Variable, Segoe UI, Yu Gothic UI"
+                     AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap"
+                     VerticalContentAlignment="Top"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Disabled"
+                     Padding="2,0,2,0" SpellCheck.IsEnabled="False">
+                <TextBox.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="元に戻す" Command="ApplicationCommands.Undo"
+                                  CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <MenuItem Header="やり直す" Command="ApplicationCommands.Redo"
+                                  CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <Separator Style="{StaticResource MenuSeparator}"/>
+                        <MenuItem Header="切り取り" Command="ApplicationCommands.Cut"
+                                  CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <MenuItem Header="コピー" Command="ApplicationCommands.Copy"
+                                  CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <MenuItem Header="貼り付け" Command="ApplicationCommands.Paste"
+                                  CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <MenuItem Header="削除" Command="ApplicationCommands.Delete"
+                                  CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <Separator Style="{StaticResource MenuSeparator}"/>
+                        <MenuItem Header="すべて選択" Command="ApplicationCommands.SelectAll"
+                                  CommandTarget="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                    </ContextMenu>
+                </TextBox.ContextMenu>
+            </TextBox>
+        </Grid>
+    </Grid>
+</UserControl>

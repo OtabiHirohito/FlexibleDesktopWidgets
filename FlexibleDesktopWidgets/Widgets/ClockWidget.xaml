@@ -1,0 +1,11 @@
+<UserControl x:Class="DesktopWidgets.ClockWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock x:Name="ZoneText" FontSize="11" Foreground="#FF8FB8FF"
+                   HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"
+                   Margin="0,0,0,2" Visibility="Collapsed"/>
+        <TextBlock x:Name="TimeText" FontSize="48" FontWeight="Light" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="DateText" FontSize="14" Foreground="#FFB8B8C8" HorizontalAlignment="Center"/>
+    </StackPanel>
+</UserControl>

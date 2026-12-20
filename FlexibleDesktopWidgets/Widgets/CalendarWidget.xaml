@@ -1,0 +1,23 @@
+<UserControl x:Class="DesktopWidgets.CalendarWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="‹" Width="30" Height="28" FontSize="18"
+                    Style="{StaticResource FlatButton}" Click="Prev_Click"/>
+            <Button Grid.Column="1" x:Name="TitleButton" Height="28" FontSize="15" FontWeight="SemiBold"
+                    Style="{StaticResource FlatButton}" Click="Today_Click" ToolTip="今月に戻る"/>
+            <Button Grid.Column="2" Content="›" Width="30" Height="28" FontSize="18"
+                    Style="{StaticResource FlatButton}" Click="Next_Click"/>
+        </Grid>
+        <UniformGrid x:Name="WeekHeader" Columns="7"/>
+        <UniformGrid x:Name="DayGrid" Columns="7" Rows="6"/>
+        <TextBlock x:Name="HolidayList" FontSize="11" TextWrapping="Wrap"
+                   Margin="2,8,2,0" Foreground="#FFFF9B9B"/>
+    </StackPanel>
+</UserControl>
