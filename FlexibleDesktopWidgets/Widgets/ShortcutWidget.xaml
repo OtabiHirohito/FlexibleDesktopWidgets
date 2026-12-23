@@ -10,6 +10,11 @@
         </ScrollViewer>
         <TextBlock x:Name="Hint" FontSize="12" Foreground="#FFB8B8C8" TextAlignment="Center"
                    HorizontalAlignment="Center" VerticalAlignment="Center"
-                   Text="🚀&#10;ファイル・フォルダ・ショートカットを&#10;ドラッグ＆ドロップで追加&#10;（右クリック／＋からも追加できます）"/>
+                   Text="🚀&#10;ファイル・フォルダ・ショートカットを&#10;ドラッグ＆ドロップで追加&#10;（右クリックからも追加、ドラッグで並び替え）"/>
+        <!-- 並び替えドラッグ中の挿入位置マーカー -->
+        <Canvas x:Name="DropLayer" IsHitTestVisible="False" ClipToBounds="True">
+            <Rectangle x:Name="DropMarker" Width="3" Fill="#FF4C8DFF"
+                       RadiusX="1.5" RadiusY="1.5" Visibility="Collapsed"/>
+        </Canvas>
     </Grid>
 </UserControl>
